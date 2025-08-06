@@ -8,6 +8,8 @@ export class MicroserviceComponent extends pulumi.ComponentResource {
     cluster: aws.ecs.Cluster;
 
     public readonly publicUrl: pulumi.Output<string>;
+    public readonly clusterName: pulumi.Output<string>;
+    public readonly serviceName: pulumi.Output<string>;
 
     constructor(name: string, args: MicroserviceComponentArgs, opts?: pulumi.ComponentResourceOptions) {
         super("ts-component:index:MicroserviceComponent", name, args, opts);
@@ -33,8 +35,7 @@ export class MicroserviceComponent extends pulumi.ComponentResource {
             desiredCount: 2,
             taskDefinitionArgs: {
                 container: {
-                    name: "my-service",
-                    // image: "nginx:latest",
+                    name: args.containerName || "my-app",
                     image: image.imageUri,
                     cpu: args.cpu || 256, // Default to 0.25 vCPU,
                     memory: args.memory || 512, // Default to 0.5 GB,
@@ -48,11 +49,15 @@ export class MicroserviceComponent extends pulumi.ComponentResource {
                 },
             },
         }, { parent: this });
-        
+
         this.publicUrl = pulumi.interpolate`http://${this.lb.loadBalancer.dnsName}`;
+        this.clusterName = this.cluster.name;
+        this.serviceName = service.service.name;
 
         this.registerOutputs({
-            publicUrl: this.publicUrl
+            publicUrl: this.publicUrl,
+            clusterName: this.clusterName,
+            serviceName: this.serviceName,
         });
     }
 }
@@ -74,4 +79,9 @@ export interface MicroserviceComponentArgs {
      * (Optional) Memory capacity. Defaults to 512 (i.e. 0.5GB).
      */
     memory?: pulumi.Input<number>;
+
+    /**
+     * (Optional) Additional options for the component.
+     */
+    containerName?: pulumi.Input<string>;
 }
