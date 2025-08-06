@@ -35,7 +35,7 @@ export class MicroserviceComponent extends pulumi.ComponentResource {
             desiredCount: 2,
             taskDefinitionArgs: {
                 container: {
-                    name: args.containerName || "my-container",
+                    name: args.containerName || "my-app",
                     image: image.imageUri,
                     cpu: args.cpu || 256, // Default to 0.25 vCPU,
                     memory: args.memory || 512, // Default to 0.5 GB,

@@ -12,6 +12,7 @@ A component to abstract the details related to:
 * port: Port to expose via an ALB.
 * cpu (Optional): CPU capacity. Defaults to 256 (i.e. 0.25 vCPU).
 * memory (Optional): Memory capacity. Defaults to 512 (i.e. 0.5GB).
+* containerName (Optional): Name of the container. Defaults to "my-app".
 
 # Outputs
 
