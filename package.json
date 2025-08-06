@@ -1,6 +1,6 @@
 {
     "name": "component-microservice",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Component for deploying a microservice to AWS ECS Fargate",
     "devDependencies": {
         "@types/node": "^24",
